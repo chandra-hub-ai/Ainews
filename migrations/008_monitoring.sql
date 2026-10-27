@@ -1,0 +1,20 @@
+ALTER TABLE sources ADD COLUMN name text NOT NULL DEFAULT '';
+ALTER TABLE sources ADD COLUMN source_type text NOT NULL DEFAULT 'rss' CHECK(source_type IN ('rss','atom'));
+ALTER TABLE sources ADD COLUMN topics text[] NOT NULL DEFAULT '{}';
+ALTER TABLE sources ADD COLUMN importance int NOT NULL DEFAULT 2 CHECK(importance BETWEEN 1 AND 5);
+ALTER TABLE sources ADD COLUMN permission_reviewed_at date;
+ALTER TABLE sources ADD COLUMN permission_reviewer text NOT NULL DEFAULT '';
+ALTER TABLE sources ADD COLUMN access_limitations text NOT NULL DEFAULT '';
+ALTER TABLE sources ADD COLUMN polling_minutes int NOT NULL DEFAULT 60 CHECK(polling_minutes BETWEEN 15 AND 10080);
+ALTER TABLE sources ADD COLUMN last_attempt_at timestamptz;
+ALTER TABLE sources ADD COLUMN last_success_at timestamptz;
+ALTER TABLE sources ADD COLUMN next_check_at timestamptz;
+ALTER TABLE sources ADD COLUMN consecutive_failures int NOT NULL DEFAULT 0 CHECK(consecutive_failures>=0);
+ALTER TABLE sources ADD COLUMN etag text;
+ALTER TABLE sources ADD COLUMN last_modified text;
+ALTER TABLE content ADD COLUMN source_id text REFERENCES sources;
+ALTER TABLE content ADD COLUMN updated_at timestamptz;
+CREATE FUNCTION content_modified_timestamp() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN NEW.updated_at=now(); RETURN NEW; END $$;
+CREATE TRIGGER content_modified BEFORE UPDATE ON content FOR EACH ROW EXECUTE FUNCTION content_modified_timestamp();
+CREATE INDEX source_due ON sources(next_check_at) WHERE enabled=true;

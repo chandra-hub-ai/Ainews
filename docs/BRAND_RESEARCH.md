@@ -1,0 +1,11 @@
+# Preliminary brand shortlist — 2026-10-19
+
+No name selected. UI uses configurable `NEXT_PUBLIC_PROJECT_NAME=AI Discovery` as a descriptive temporary name.
+
+| Candidate    | Existing usage / confusion                                                                                                           | Trademark records                                                         | Domain check                                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| SignalLedger | Reject: existing AI governance product at https://signalledger.dev/ and news usage at https://www.signalledger.nl/                   | USPTO search portal identified; no result-level record clearance obtained | Attempted .com Verisign RDAP lookup; tool returned internal error. Unknown, not available                           |
+| ModelHarbor  | Reject: existing AI agent product at https://modelharbor.com/                                                                        | USPTO search portal identified; no result-level record clearance obtained | Attempted .com Verisign RDAP lookup; tool returned internal error. Existing .com business site observed; do not use |
+| StackBearing | Exploratory only: quoted web query did not return a clear exact business match in retrieved results. This is not evidence of absence | Not cleared: record-level search still required                           | Attempted https://rdap.verisign.com/com/v1/domain/stackbearing.com returned internal error. Unknown                 |
+
+Trademark sources: https://www.uspto.gov/trademarks/search and https://tmsearch.uspto.gov/ . A search-engine query is not a trademark-record search. No clearance claim is made for any candidate. Complete direct record searches, spelling/soundalike checks, state/common-law/international checks appropriate to the intended markets, and registrar verification before approving a brand. These research limitations remain unresolved; no domain purchased.

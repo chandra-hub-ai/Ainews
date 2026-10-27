@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "strictTests": 44,
+  "focusedContributorTests": 3,
+  "contributorHttpChecks": 37,
+  "closedProductionHttpChecks": 15,
+  "backupRestore": {
+    "records": 109,
+    "tables": 32
+  },
+  "build": "passed",
+  "ownerExistingTablesPreserved": 27,
+  "ownerContributorsCreated": 0,
+  "ownerSubmissionsCreated": 0,
+  "programOpen": false,
+  "publicationPerformed": false,
+  "externalCallsOrEmail": false,
+  "browserDesktopMobileKeyboard": "Not tested",
+  "ownerLiveHomepageQa": "23 read-only public-page HTTP and semantic checks passed after earlier transient failures; browser layout, keyboard and load/sleep recovery remain unverified"
+}

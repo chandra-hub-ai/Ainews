@@ -1,0 +1,9 @@
+{
+  "migration": "009_contributions.sql",
+  "applied": true,
+  "existingTablesVerified": 27,
+  "allExistingDataPreserved": true,
+  "contributorAccountsCreated": 0,
+  "submissionsCreated": 0,
+  "programEnabled": false
+}

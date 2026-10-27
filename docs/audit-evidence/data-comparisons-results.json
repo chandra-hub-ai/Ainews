@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "tests": 9,
+  "httpChecks": 18,
+  "recoveredRecords": 67,
+  "noPublishedContent": true,
+  "noOutbox": true,
+  "externalTransport": "loopback-only guard",
+  "browserMobileKeyboard": "Not tested"
+}

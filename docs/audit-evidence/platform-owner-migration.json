@@ -1,0 +1,149 @@
+{
+  "migration": "011_decision_platform.sql",
+  "preservedTables": 35,
+  "existingValuesPreserved": true,
+  "emptyNewTables": true,
+  "ownerAccountsAndFlagsUnchanged": true,
+  "tables": {
+    "admin_sessions": {
+      "count": 1,
+      "digest": "4219723803ae3c5de12bbdcb98c49285921b23c71761d046ebaf20c7bf8a6e8c"
+    },
+    "admins": {
+      "count": 1,
+      "digest": "0d71c080829baa5a08526eaf138df9725942d3dbefe06c45754abc999d4e5567"
+    },
+    "affiliates": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "analytics_receipts": {
+      "count": 6,
+      "digest": "9d7d220cedd72f022faa7a006392cb103419819c4a7ee0635b9da01f8cbf490c"
+    },
+    "audit": {
+      "count": 28,
+      "digest": "a61951ac1c5f57bfed565db8a2768d30635228bbe58f28db84a98a9e823b4917"
+    },
+    "campaign_metrics": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "campaigns": {
+      "count": 11,
+      "digest": "e9bd67498a1a246cd4464502f10436a2a14092930d123ba8000ab83d1279d6a8"
+    },
+    "consent": {
+      "count": 12,
+      "digest": "2aa86347f67f826b61f1c380e6a0130352a05617d956da93d76c1803aafec241"
+    },
+    "content": {
+      "count": 8,
+      "digest": "ebdfff0cd39a2f3cba502c5406efbc5874dcc2d04f367eaa491193459bd6894e"
+    },
+    "content_evidence": {
+      "count": 8,
+      "digest": "55db262fa306dab219fb94a112bd5e050e6deacb2eb0a4b48958aeba27f10e5c"
+    },
+    "contribution_decisions": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "contribution_requests": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "contribution_revisions": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "contributor_sessions": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "contributor_submissions": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "contributors": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "data_imports": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "data_observations": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delivery_usage": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "demo_datasets": {
+      "count": 1,
+      "digest": "b91f18b06417d6b095f1d5274ec50dc424955660e50be9dc2fdfece11b279f85"
+    },
+    "email_previews": {
+      "count": 31,
+      "digest": "652540e5a9929cdb76c17c497aa44832cd473a3d329daf61c311dad2988231a7"
+    },
+    "finance_entries": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ingestion_runs": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "llm_usage": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "metrics": {
+      "count": 5,
+      "digest": "1cd25f4796d4a843fa5f3bbf0a2cb1c8a533a09c954862d7fa493ede4149c361"
+    },
+    "outbox": {
+      "count": 34,
+      "digest": "15ea5723ad071288f6aefa889bcfb963f3c17628ffd12d6a3c56d0e993c33ad9"
+    },
+    "pricing_snapshots": {
+      "count": 11,
+      "digest": "bfe280c3f070a2edd40e495045dc7779533c7ccfdc0d89b8702fcc8c7f4f475d"
+    },
+    "products": {
+      "count": 9,
+      "digest": "b86594364b82acfaa7b848c6f66343e4495fdc6e8785660b742ce6ffeaba958d"
+    },
+    "rate_limits": {
+      "count": 5,
+      "digest": "17eb5a39e07fa30e2c3eb6efd67f40c32976be081b71c4b35145553469a8225a"
+    },
+    "revisions": {
+      "count": 7,
+      "digest": "6a60db4065d3c66c86c1286be92ff0a5dd88de258528d460a137599f2f75251d"
+    },
+    "sources": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "subscribers": {
+      "count": 9,
+      "digest": "5c263a496ad3bb75b2cc31c6cb1484e57a0c21953d51f03a621f05a937ced9fb"
+    },
+    "suppressions": {
+      "count": 4,
+      "digest": "5c61bfe970a573560c994184e4f9c56f72d7250e9f395e9ea6e5729dbc76f1e3"
+    },
+    "tokens": {
+      "count": 30,
+      "digest": "d9fdebb53f8b8e6282c7744248cb1ab8ff1b272efc87eb706b5bf26d0313b5ee"
+    },
+    "webhook_receipts": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

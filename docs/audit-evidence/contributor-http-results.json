@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "httpChecks": 37,
+  "syntheticDisposableData": true,
+  "allContributedContentUnpublished": true,
+  "ownershipAndRoles": true,
+  "privateNotesSeparated": true,
+  "approvalInvalidatedAfterEdit": true,
+  "textEscapedAndUploadsRejected": true,
+  "logoutRevoked": true,
+  "noExternalCallsOrEmails": true,
+  "browserMobileKeyboard": "Not tested"
+}

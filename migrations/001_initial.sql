@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS schema_migrations(name text PRIMARY KEY);
+CREATE TABLE subscribers(id uuid PRIMARY KEY, email text UNIQUE NOT NULL, status text NOT NULL CHECK(status IN ('pending','active','unsubscribed','suppressed')), topics text[] NOT NULL, marketing boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(), confirmed_at timestamptz);
+CREATE TABLE consent(id bigserial PRIMARY KEY, subscriber_id uuid REFERENCES subscribers ON DELETE SET NULL, action text NOT NULL, policy text NOT NULL, details jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE tokens(digest text PRIMARY KEY, subscriber_id uuid NOT NULL REFERENCES subscribers ON DELETE CASCADE, purpose text NOT NULL, expires_at timestamptz NOT NULL, used_at timestamptz);
+CREATE TABLE suppressions(email_hash text PRIMARY KEY, reason text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE outbox(id uuid PRIMARY KEY, subscriber_id uuid REFERENCES subscribers ON DELETE CASCADE, kind text NOT NULL, payload jsonb NOT NULL, attempts int NOT NULL DEFAULT 0, state text NOT NULL DEFAULT 'pending', available_at timestamptz NOT NULL DEFAULT now(), provider_id text, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE webhook_receipts(id text PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE sources(id text PRIMARY KEY, url text UNIQUE NOT NULL, enabled boolean NOT NULL DEFAULT false, permission_note text NOT NULL);
+CREATE TABLE content(id uuid PRIMARY KEY, slug text UNIQUE NOT NULL, title text NOT NULL, vendor text NOT NULL DEFAULT '', category text NOT NULL, source_url text UNIQUE NOT NULL, source_hash text NOT NULL, source_excerpt text NOT NULL, summary text NOT NULL, implications text NOT NULL DEFAULT '', alternatives text NOT NULL DEFAULT '', key_changes text NOT NULL DEFAULT '', announced_at timestamptz, verified_at timestamptz, published_at timestamptz, status text NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','verified','published','rejected')), version int NOT NULL DEFAULT 1, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE revisions(id bigserial PRIMARY KEY, content_id uuid REFERENCES content, snapshot jsonb NOT NULL, actor text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE audit(id bigserial PRIMARY KEY, actor text NOT NULL, action text NOT NULL, entity text NOT NULL, details jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE ingestion_runs(id bigserial PRIMARY KEY, source_id text REFERENCES sources, status text NOT NULL, detail text, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE metrics(day date NOT NULL DEFAULT current_date, event text NOT NULL, path text NOT NULL, topic text NOT NULL DEFAULT '', count bigint NOT NULL DEFAULT 0, PRIMARY KEY(day,event,path,topic));
+CREATE TABLE rate_limits(key text PRIMARY KEY, count int NOT NULL, reset_at timestamptz NOT NULL);
+CREATE TABLE affiliates(id uuid PRIMARY KEY, vendor text NOT NULL, product text NOT NULL, destination_url text NOT NULL, affiliate_url text, program_status text NOT NULL DEFAULT 'pending', approved boolean NOT NULL DEFAULT false, active boolean NOT NULL DEFAULT false, disclosure text NOT NULL, verified_at timestamptz);
+CREATE INDEX outbox_pending ON outbox(available_at) WHERE state='pending';
+CREATE INDEX published_content ON content(published_at DESC) WHERE status='published';

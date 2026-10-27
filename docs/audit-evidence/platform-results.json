@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "unitIntegrationTests": 7,
+  "httpChecks": 49,
+  "recoveredRecords": 86,
+  "backupTables": 49,
+  "legacyFormatOneRestore": true,
+  "exactPrivateSnapshotRecovery": true,
+  "ownershipAndEntitlements": true,
+  "sponsorIndependentLogic": true,
+  "noExternalRequests": "loopback-only transport guard",
+  "noPublishedContent": true,
+  "noOutbox": true,
+  "browserDesktopMobileKeyboard": "Not tested"
+}

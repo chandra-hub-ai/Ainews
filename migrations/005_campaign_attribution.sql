@@ -1,0 +1,1 @@
+CREATE TABLE campaign_metrics(day date NOT NULL DEFAULT current_date,campaign_id uuid NOT NULL REFERENCES campaigns ON DELETE CASCADE,event text NOT NULL,count bigint NOT NULL DEFAULT 0,PRIMARY KEY(day,campaign_id,event));

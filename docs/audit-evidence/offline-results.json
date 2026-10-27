@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "recoveredRecords": 541,
+  "backupTables": 49,
+  "exactDraftAndReleasedSnapshotRecovery": true,
+  "date": "2026-10-20",
+  "tests": 7,
+  "httpChecks": 59,
+  "retainedStarterDraftDocuments": 66,
+  "isolatedRecordsUnderTest": 141,
+  "simulatedEligibilityRecords": 75,
+  "externalTransport": "loopback-only; worker test forbids network and server listen",
+  "workerIndependent": true,
+  "websiteServedWithWorkerStopped": true,
+  "publicationEnabled": false,
+  "signupEnabled": false,
+  "ownerPreviewAuthenticated": true,
+  "reviewPersistenceAndHistory": true,
+  "reviewDoesNotVerifyClaimsOrRelease": true,
+  "malformedInputsAndSignoutTested": true,
+  "manualBrowser": "Not tested — no browser-control tool available"
+}

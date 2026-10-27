@@ -1,0 +1,23 @@
+✔ capture links allow only exact same-origin lifecycle bearer links (12.63048ms)
+✔ publication requires full, fresh source review (10.245264ms)
+✔ feed fetching fails closed for non-allowlisted URLs (0.525143ms)
+✔ URL policies reject dangerous schemes and credentials (0.300852ms)
+✔ constant-time comparison handles different lengths and deterministic digests (0.290566ms)
+✔ RSS and Atom preserve provenance and normalize tracking-only URLs (9.506885ms)
+✔ feed parser rejects XML entities, invalid XML and cross-origin entries (5.899411ms)
+✔ source quality checks flag risky claims without executing instructions (0.446814ms)
+✔ TOTP matches RFC 6238 vector and rejects invalid codes (2.295493ms)
+✔ password hashing and authenticated secret encryption resist tampering (205.003939ms)
+✔ stream size limits cannot be bypassed by missing content length (7.340196ms)
+✔ draft evidence rejects invented quotations and instruction-like output (3.431581ms)
+✔ price state distinguishes stale, unverified and conflicting evidence (1.585598ms)
+✔ campaign audience never inherits product consent from newsletter opt-in (0.491673ms)
+✔ acquisition drops raw URLs and query values (0.367889ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1374.171892

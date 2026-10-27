@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "sources": [
+    {
+      "id": "local-example",
+      "publisher": "Synthetic fixture author",
+      "url": "https://example.invalid/offline-evidence",
+      "published_on": null,
+      "observed_on": null,
+      "permission": "allowed",
+      "attribution": "Original synthetic fixture created for local testing",
+      "limitations": "Fictional example; not a vendor claim or measured result.",
+      "text": "The synthetic workflow requires human review before accepting repository changes."
+    }
+  ],
+  "candidates": [
+    {
+      "key": "synthetic-human-review-workflow",
+      "kind": "guide",
+      "title": "SYNTHETIC — Review repository changes",
+      "summary": "An offline fixture for testing a draft production process.",
+      "authored_body": "Define the intended repository change. Inspect the diff and run the permitted tests before accepting it. This is a synthetic local exercise, not a measured outcome.",
+      "topics": ["AI Coding Tools"],
+      "aliases": ["synthetic review"],
+      "related_keys": [],
+      "claims": [
+        {
+          "text": "Human review is required in this synthetic workflow.",
+          "source": "local-example",
+          "quote": "requires human review"
+        }
+      ]
+    }
+  ]
+}

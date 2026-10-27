@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "bundle": "official-starter-2026-10-19",
+  "profiles": 4,
+  "releaseDrafts": 2,
+  "unverifiedPrices": 4,
+  "readOnlyHttpChecks": 13,
+  "allNewRecordsUnpublished": true,
+  "publicListingsExcludeDrafts": true,
+  "noEmailForm": true,
+  "evidence": "Database read-only transaction and local HTTP assertions; browser interactions not tested."
+}

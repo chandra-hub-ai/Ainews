@@ -1,0 +1,2 @@
+PASS: CI database pathname /discovery is refused by the test-only polling guard requiring *_test.
+No transport invocation, pool creation, database connection or hosted CI execution occurred.

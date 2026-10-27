@@ -1,0 +1,9 @@
+ALTER TABLE content ADD COLUMN is_demo boolean NOT NULL DEFAULT false;
+ALTER TABLE products ADD COLUMN is_demo boolean NOT NULL DEFAULT false;
+ALTER TABLE pricing_snapshots ADD COLUMN is_demo boolean NOT NULL DEFAULT false;
+ALTER TABLE subscribers ADD COLUMN is_demo boolean NOT NULL DEFAULT false;
+ALTER TABLE consent ADD COLUMN is_demo boolean NOT NULL DEFAULT false;
+ALTER TABLE campaigns ADD COLUMN is_demo boolean NOT NULL DEFAULT false;
+ALTER TABLE outbox ADD COLUMN is_demo boolean NOT NULL DEFAULT false;
+ALTER TABLE suppressions ADD COLUMN is_demo boolean NOT NULL DEFAULT false;
+CREATE TABLE demo_datasets(name text PRIMARY KEY,created_at timestamptz NOT NULL DEFAULT now());

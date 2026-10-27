@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-19",
+  "localOnly": true,
+  "platform": {
+    "tests": 7,
+    "httpChecks": 42,
+    "recoveredRecords": 85,
+    "backupTables": 45,
+    "legacyFormatOneRecovery": true
+  },
+  "sharedData": {
+    "tests": 9,
+    "httpChecks": 18,
+    "recoveredRecords": 67
+  },
+  "compatibility": {
+    "tests": 44,
+    "standardHttp": true,
+    "demoHttp": true,
+    "disabledSignup": true,
+    "recoveredRecords": 114,
+    "backupTables": 45
+  },
+  "automatedFailures": 0,
+  "skippedTests": 0,
+  "webpackBuild": true,
+  "typescript": true,
+  "staticPages": 26,
+  "formatting": true,
+  "manualBrowserMobileKeyboard": "Not tested",
+  "liveIntegrations": "Unverified and disabled",
+  "ownerExistingTablesPreserved": 35,
+  "standardProjectTypecheck": true,
+  "preview": {
+    "url": "http://127.0.0.1:3430/preview/decide",
+    "status": 200,
+    "syntheticLabel": true,
+    "formPresent": true
+  }
+}

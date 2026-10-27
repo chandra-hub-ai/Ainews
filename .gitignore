@@ -1,0 +1,27 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+coverage/
+.pnpm-store/
+*.log
+.local/
+*.enrollment.json
+.next-http-test/
+.next-local/
+.next-home-qa/
+.next-contributor-fixture/
+
+.next-data-fixture/
+
+.next-data-build/
+
+# Content-worker operational state and non-versionable source material
+.content-worker/
+content-worker/private/
+content-worker/runs/
+content-worker/output/
+content-worker/archives/
+content/evidence/private/
+content/evidence/bulk/

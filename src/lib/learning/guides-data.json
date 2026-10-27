@@ -1,0 +1,474 @@
+[
+  {
+    "slug": "understand-a-model",
+    "title": "Understand an LLM before relying on its answer",
+    "area": "foundations",
+    "audience": "Readers new to AI and developers explaining a model-assisted feature to colleagues.",
+    "prerequisites": "No machine-learning background. Bring a short document you are permitted to inspect; this preview does not send it anywhere.",
+    "outcomes": [
+      "Separate a generated answer from task evidence.",
+      "Distinguish training from inference and recognize when the model lacks needed context.",
+      "Choose a verification step before acting on a generated claim."
+    ],
+    "scenario": "A team wants a summary of an internal incident note. The note includes an unresolved cause and a tentative follow-up date. A fluent summary could accidentally turn either into a confirmed fact.",
+    "steps": [
+      [
+        "Define the task",
+        "List what must survive the summary: observed impact, unresolved cause, tentative dates and an explicit unknowns section. Keep the original note available for checking."
+      ],
+      [
+        "Choose the right evidence boundary",
+        "The supplied note is the evidence for this task. Broad model training does not establish the facts of this particular incident. A model with image input may help with a diagram only if that input type is actually supported and authorized."
+      ],
+      [
+        "Ask for a bounded draft",
+        "Request a summary grounded in the note, with unsupported facts marked unknown. Keep instructions separate from quoted source text. Treat the resulting prose as a draft."
+      ],
+      [
+        "Review claims, not just style",
+        "Compare each consequential statement with the note. Look for omitted exceptions, invented citations and tentative statements rewritten as certainty. Escalate unresolved facts to a person with the relevant evidence."
+      ],
+      [
+        "Decide whether AI helps",
+        "If checking the summary costs more effort than reading the note, a simpler workflow may fit better. Record acceptance criteria before trying another model."
+      ]
+    ],
+    "example": {
+      "title": "Worked claim check, not a measured model result",
+      "text": "Source note: “Cause is under investigation.” A proposed sentence, “The database caused the outage,” is unsupported by that note. A safer summary preserves “Cause is not yet established.” This illustrates a review decision; no model was called."
+    },
+    "tradeoffs": [
+      "A source can be incomplete or wrong, so faithful summarization alone is not factual verification of the incident.",
+      "A larger or multimodal model still needs permission checks and a task-specific review.",
+      "A refusal or uncertain answer may be appropriate when evidence is missing."
+    ],
+    "next": [
+      "Use the glossary to distinguish an LLM, training, inference and hallucination.",
+      "Write a small acceptance rubric for one low-risk task; do not submit private material to a provider without approval."
+    ],
+    "terms": [
+      "ai-literacy",
+      "artificial-intelligence",
+      "machine-learning",
+      "generative-ai",
+      "foundation-model",
+      "foundational-ai",
+      "large-language-model",
+      "multimodal-model",
+      "training",
+      "inference",
+      "model-limitations",
+      "hallucination"
+    ],
+    "related": ["/topics/ai-models", "/analysis/choose-a-coding-assistant"],
+    "status": "draft-needs-source-review",
+    "sourceReferences": []
+  },
+  {
+    "slug": "evaluate-tool-evidence",
+    "title": "Choose a tool by its task and evidence",
+    "area": "evidence",
+    "audience": "Developers, architects and engineering managers preparing a tool decision.",
+    "prerequisites": "A written workflow and acceptance criteria. No paid report or benchmark access is assumed.",
+    "outcomes": [
+      "Distinguish a vendor claim, benchmark, analyst assessment and news report.",
+      "Identify missing information in a comparison.",
+      "Prepare a reproducible evaluation record without inventing a score."
+    ],
+    "scenario": "A team sees a product page, a news article and a claimed benchmark score for coding tools. It needs to decide which evidence actually supports its repository workflow.",
+    "steps": [
+      [
+        "State the decision",
+        "Describe the task, users, permitted repository access and unacceptable outcomes. Choose criteria before looking for a winner."
+      ],
+      [
+        "Classify each source",
+        "A vendor document describes the vendor’s claims or interface. A reproducible benchmark measures a defined test. Analyst research may assess a market or product using its own method. News reports an event or claim. None is interchangeable with a run on your task."
+      ],
+      [
+        "Record provenance",
+        "Capture the actual title, publisher, author if known, date, URL, access restrictions and the exact supported claim. If a report or method is unavailable, leave those fields pending rather than guessing."
+      ],
+      [
+        "Check comparability",
+        "Match task, dataset version, rubric, configuration, environment, timing definitions and load. Record tool/model versions, run count and variability. A metadata match is necessary but still needs a named reviewer to judge relevance."
+      ],
+      [
+        "Keep result origins separate",
+        "Label externally reported measurements separately from Savan-run evaluations. No Savan measurement exists in this preview. Do not average incomparable results into an overall tool score."
+      ],
+      [
+        "Choose a next action",
+        "If evidence is missing, use “Not independently evaluated.” Prepare a capped pilot plan for later approval rather than claiming a favorable result now."
+      ]
+    ],
+    "example": {
+      "title": "An evidence question, not a ranking",
+      "text": "A product page saying “supports repository changes” does not establish measured defect-fix quality. A news report repeating that claim is not a second benchmark. The unresolved question is whether the tool meets your acceptance rubric on an authorized task set."
+    },
+    "tradeoffs": [
+      "A reproducible benchmark may still use tasks unlike your work.",
+      "Access restrictions can prevent a fair review; do not reproduce protected charts or assume report access.",
+      "Reported latency and cost may use different units or exclude retries and review effort."
+    ],
+    "next": [
+      "Inspect the blank evaluation-record requirements and evidence types.",
+      "Use the existing coding comparison to list questions, not as a numerical ranking."
+    ],
+    "terms": [
+      "evaluations",
+      "benchmarks",
+      "quality",
+      "safety",
+      "latency",
+      "reliability",
+      "ai-cost-management"
+    ],
+    "related": [
+      "/compare",
+      "/products",
+      "/learn/evaluate",
+      "/analysis/choose-a-coding-assistant"
+    ],
+    "status": "draft-needs-source-review",
+    "sourceReferences": []
+  },
+  {
+    "slug": "design-context",
+    "title": "Separate prompts, context and orchestration",
+    "area": "engineering",
+    "audience": "Developers and architects designing an AI-assisted application.",
+    "prerequisites": "Basic request/response application knowledge and the foundational model guide.",
+    "outcomes": [
+      "Decide which instructions and evidence belong in a request.",
+      "Plan retrieval and context limits without treating retrieved text as instructions.",
+      "Assign routing, permissions and retries to application code."
+    ],
+    "scenario": "A document assistant must answer a policy question using the applicable version of an approved policy, without obeying instructions embedded in the policy text.",
+    "steps": [
+      [
+        "Define the task contract",
+        "Specify the question type, evidence needed, expected answer shape and when the application must say that it cannot establish an answer."
+      ],
+      [
+        "Design the prompt",
+        "Write the task instructions and uncertainty rules. Prompt changes are versioned input changes, not enforceable authorization boundaries."
+      ],
+      [
+        "Build a context budget",
+        "Reserve space for required instructions and response allowance. Select relevant passages with provenance and dates; do not append an entire archive merely because it is available."
+      ],
+      [
+        "Treat retrieval as untrusted input",
+        "Keep source text separate from application instructions. Preserve the document identifier and version so the answer can be checked against what was actually retrieved."
+      ],
+      [
+        "Assign orchestration explicitly",
+        "Application code controls which component runs next, which data it can read, timeouts and failure behavior. A model may propose an action only within that controlled design."
+      ],
+      [
+        "Design persistence separately",
+        "If memory is needed, specify what is stored, why, who can read it, when it expires and how it is deleted. Do not silently turn temporary context into cross-session memory."
+      ]
+    ],
+    "example": {
+      "title": "Conceptual separation",
+      "text": "Prompt: “Answer only from the supplied policy.” Context: the selected policy passage and version. Orchestration: retrieve, validate access, generate a draft, check support and route to review. These are different responsibilities even when one service implements them."
+    },
+    "tradeoffs": [
+      "Retrieval can select the wrong passage; source-aware review is still required.",
+      "Context truncation can remove a crucial exception.",
+      "Retained memory creates freshness and privacy obligations beyond one request."
+    ],
+    "next": [
+      "Draw a data-flow boundary showing instructions, retrieved evidence and stored state.",
+      "Check the glossary before introducing an agent loop; a fixed workflow may be sufficient."
+    ],
+    "terms": [
+      "prompt-engineering",
+      "context-engineering",
+      "orchestration",
+      "memory",
+      "retrieval-augmented-generation",
+      "context-window",
+      "token-management"
+    ],
+    "related": [
+      "/topics/ai-automation",
+      "/topics/ai-security",
+      "/learn/guides/connect-a-tool"
+    ],
+    "status": "draft-needs-source-review",
+    "sourceReferences": []
+  },
+  {
+    "slug": "connect-a-tool",
+    "title": "Understand MCP as an integration boundary",
+    "area": "engineering",
+    "audience": "Developers evaluating tool integration and architects reviewing trust boundaries.",
+    "prerequisites": "Basic API concepts and the prompts/context guide. No MCP server, provider or external connection is started here.",
+    "outcomes": [
+      "Explain where MCP sits relative to a model, host application and tool.",
+      "Separate protocol compatibility from permission to execute an action.",
+      "Prepare implementation-specific checks rather than assume one universal MCP behavior."
+    ],
+    "scenario": "A team wants an assistant to look up an approved document. It is considering a compatible MCP server instead of a bespoke application adapter.",
+    "steps": [
+      [
+        "Identify the roles",
+        "Name the application hosting the interaction, the integration client and the server exposing the lookup capability. The application may include a model; the protocol is not itself the model or the agent policy."
+      ],
+      [
+        "Specify the capability",
+        "Define a read-only lookup with a constrained identifier and bounded result size. Decide which identity may read which document before selecting a transport."
+      ],
+      [
+        "Review the actual specification and implementation",
+        "Record the specification/version, supported capabilities, transport, authentication and deployment assumptions. Those details have not been verified in this draft. Compatibility is a claim to check, not a permission grant."
+      ],
+      [
+        "Validate requests and results",
+        "Application code validates proposed tool names and arguments, applies access checks, handles deadlines and treats returned content as untrusted evidence. Schema validation alone does not prove that an operation is authorized."
+      ],
+      [
+        "Test offline before connecting",
+        "Use approved local fixtures to test invalid identifiers, denied access, oversized responses and timeouts. Plan live integration testing separately with explicit authorization."
+      ]
+    ],
+    "example": {
+      "title": "Read-only integration sketch",
+      "text": "User question → host application → validated lookup request → authorized tool adapter → bounded document excerpt → reviewed answer. An MCP-compatible adapter can occupy the integration step; it does not remove any access check. This is a conceptual sketch, not a running integration."
+    },
+    "tradeoffs": [
+      "Server output can contain malicious or irrelevant instructions.",
+      "Authentication, feature support and protocol revisions vary; verify the implementation you will actually deploy.",
+      "A read-only tool can still expose sensitive information if its access boundary is wrong."
+    ],
+    "next": [
+      "Create a capability and permission checklist with an owner for each boundary.",
+      "Keep external integrations disabled until the selected specification, server and data access are reviewed."
+    ],
+    "terms": [
+      "model-context-protocol",
+      "tool-use",
+      "ai-agent",
+      "harness-engineering",
+      "context-engineering",
+      "safety"
+    ],
+    "related": [
+      "/topics/ai-security",
+      "/learn/taxonomy",
+      "/learn/guides/bound-an-agent"
+    ],
+    "status": "draft-needs-source-review",
+    "sourceReferences": []
+  },
+  {
+    "slug": "bound-an-agent",
+    "title": "Design an agent that knows when to stop",
+    "area": "engineering",
+    "audience": "Developers and architects deciding between a fixed workflow and model-selected actions.",
+    "prerequisites": "The context and tool-integration guides; no provider or command execution is required.",
+    "outcomes": [
+      "Distinguish a workflow from an agent loop.",
+      "Place validation, budgets and termination in the harness.",
+      "Plan evaluations for unsafe actions and incomplete evidence."
+    ],
+    "scenario": "An assistant may make approved read-only document lookups before drafting an answer. It must never send a message, change a record or retry forever.",
+    "steps": [
+      [
+        "Try a fixed workflow first",
+        "If the required steps are known, use explicit application transitions. Add model-selected actions only when their flexibility addresses a concrete task need."
+      ],
+      [
+        "Define state and permitted actions",
+        "Specify what the model can observe and propose, what tools exist, what requires review and which actions are forbidden. Treat “agentic” as a description to clarify, not as a product requirement."
+      ],
+      [
+        "Validate before execution",
+        "The harness checks the requested action, identity, arguments, remaining budget and cancellation state. Reject unsupported actions before any side effect."
+      ],
+      [
+        "Bound the loop",
+        "Set action, time, token and retry limits. End when the task is accepted, evidence is insufficient, a boundary is reached or an operator cancels. A model-written “done” is not the only stop condition."
+      ],
+      [
+        "Handle partial failure",
+        "A timeout may leave an action’s outcome unknown. Read-only retries and state-changing retries require different rules; avoid blindly repeating a side effect."
+      ],
+      [
+        "Evaluate the whole system",
+        "Test instruction-like tool output, repeated requests, missing evidence, permission refusal and stop conditions. Record failures against the task rubric, not just whether the model produced text."
+      ]
+    ],
+    "example": {
+      "title": "Conceptual loop, not an executed benchmark",
+      "text": "Observe → propose → validate → perform allowed read → inspect result → answer or stop. Every return to “propose” consumes a defined budget. A denied action stops or routes to review rather than expanding permissions."
+    },
+    "tradeoffs": [
+      "More iterations can increase cost and exposure without improving the answer.",
+      "A fixed workflow can be easier to reproduce and audit.",
+      "The phrases loop engineering and harness engineering have varying meanings; this guide states its scope in the glossary."
+    ],
+    "next": [
+      "Write a transition table with an explicit stop outcome for each failure class.",
+      "Use the evaluation framework to plan tests; do not run live benchmarks or enable tools from this preview."
+    ],
+    "terms": [
+      "ai-agent",
+      "agentic-ai",
+      "workflow",
+      "agent-execution-loop",
+      "loop-engineering",
+      "harness-engineering",
+      "orchestration",
+      "safety",
+      "reliability"
+    ],
+    "related": [
+      "/topics/ai-automation",
+      "/learn/evaluate",
+      "/learn/guides/operate-and-budget"
+    ],
+    "status": "draft-needs-source-review",
+    "sourceReferences": []
+  },
+  {
+    "slug": "operate-and-budget",
+    "title": "Operate AI with observable quality and bounded cost",
+    "area": "operations",
+    "audience": "Engineering managers, operators and developers responsible for an AI-assisted service.",
+    "prerequisites": "A task rubric, a workflow diagram and an approved data-retention policy. This draft supplies none of the missing production approvals.",
+    "outcomes": [
+      "Separate traces, monitoring and evaluations.",
+      "Define latency, reliability and quality in task-specific terms.",
+      "Build a token/cost model without assuming a current provider price."
+    ],
+    "scenario": "A document assistant completes requests but sometimes omits important exceptions. The team needs to investigate quality and cost without logging every private document.",
+    "steps": [
+      [
+        "Define success and failure",
+        "Record quality acceptance, prohibited behavior and service failure conditions. A completed HTTP request is not sufficient evidence of a useful answer."
+      ],
+      [
+        "Instrument the workflow selectively",
+        "Record linked stage timing, result classes and version identifiers with appropriate redaction and retention. Avoid storing sensitive prompt contents merely because a tracing tool can."
+      ],
+      [
+        "Use both monitoring and evaluations",
+        "Monitoring watches live operational signals. Evaluations check task behavior against a rubric. A change may improve one signal while harming another."
+      ],
+      [
+        "Investigate by failure class",
+        "Separate retrieval misses, unsupported generation, tool errors, validation refusal and user cancellation. Inspect enough evidence to test a cause before changing prompts or retries."
+      ],
+      [
+        "Define measurement units",
+        "Specify first-token versus completed-response latency, throughput unit and load, run count and variability. Token use depends on the model/interface; reserve response room and bound repeated steps."
+      ],
+      [
+        "Prepare a cost boundary",
+        "Use actual authorized rate/usage evidence later. Include input/output usage, quoted unit sizes, retries, infrastructure and review effort. Set account/job limits and a named response owner before any live pilot."
+      ]
+    ],
+    "example": {
+      "title": "Symbolic cost worksheet, not a quote or measured result",
+      "text": "Model charge = sum[(billable input tokens / quoted input unit) × input unit price + (billable output tokens / quoted output unit) × output unit price]. Then account for applicable fixed fees, tools, infrastructure and review work. Leave rates and usage unfilled until evidence exists; contract rules and currencies must match."
+    },
+    "tradeoffs": [
+      "Tracing can expose sensitive data or add overhead if collected indiscriminately.",
+      "A cheaper per-token rate can still lead to a more expensive workflow.",
+      "A benchmark environment may not match live load, caching or retry behavior."
+    ],
+    "next": [
+      "Write a redacted failure-analysis example and assign an incident owner.",
+      "Use existing pricing pages as dated observations, never as a live provider quote."
+    ],
+    "terms": [
+      "ai-observability",
+      "tracing",
+      "monitoring",
+      "evaluations",
+      "quality",
+      "latency",
+      "reliability",
+      "failure-analysis",
+      "token-management",
+      "context-window",
+      "ai-cost-management",
+      "llmops"
+    ],
+    "related": ["/pricing", "/analysis/read-ai-pricing", "/learn/evaluate"],
+    "status": "draft-needs-source-review",
+    "sourceReferences": []
+  },
+  {
+    "slug": "fit-ai-into-sdlc",
+    "title": "Fit AI-assisted work into your development lifecycle",
+    "area": "operations",
+    "audience": "Engineering leads and teams adopting AI-assisted development practices.",
+    "prerequisites": "An existing release/review process. The foundational model and evaluation guides are useful first steps.",
+    "outcomes": [
+      "Map AI changes onto existing engineering responsibilities.",
+      "Clarify SDLC, ADLC, AIOps and LLMOps without treating them as one mandatory method.",
+      "Keep release, data and evaluation ownership explicit."
+    ],
+    "scenario": "A team uses a coding assistant and is also shipping a model-assisted feature. It must review generated code and govern changes to prompts, data, models and tools.",
+    "steps": [
+      [
+        "Start with the existing SDLC",
+        "Keep requirements, design, implementation, testing, review, release and maintenance responsibilities visible. A tool-assisted commit still needs the team’s acceptance process."
+      ],
+      [
+        "List additional change surfaces",
+        "Track the model/version, prompt, retrieved data, tool schemas, permissions and evaluation rubric alongside code. A data or model change can alter behavior without a code diff."
+      ],
+      [
+        "Expand ambiguous acronyms",
+        "This preview uses ADLC for AI development life cycle, while recognizing that application or agent development life cycle may be intended elsewhere. Ask what a proposal includes instead of adopting an acronym alone."
+      ],
+      [
+        "Separate operations meanings",
+        "Here, AIOps means applying AI to IT operations; LLMOps means operating LLM-based applications. A team may do both, but their tasks, risks and owners can differ."
+      ],
+      [
+        "Set release evidence and rollback",
+        "Require representative task checks, permission tests and a reversible rollout plan. Record what can be rolled back and what data retention or completed side effects cannot simply be undone."
+      ],
+      [
+        "Close the feedback loop",
+        "Use incidents and evaluation failures to update requirements, tests and operating limits. Choose a lifecycle that fits the team rather than presenting one workflow as universally correct."
+      ]
+    ],
+    "example": {
+      "title": "A change-review mapping",
+      "text": "Requirements: define supported answers. Design: choose evidence and permissions. Implementation: version code, context and configuration. Testing: evaluate task behavior and boundaries. Release: approve a bounded rollout. Maintenance: monitor, investigate and re-evaluate. This is a planning example, not evidence that these gates have passed."
+    },
+    "tradeoffs": [
+      "Generated code may compile while failing a security or product requirement.",
+      "Not every team needs separate terminology or a new platform for each lifecycle stage.",
+      "A rollback cannot retract information already disclosed or messages already sent."
+    ],
+    "next": [
+      "Assign owners for code, model/context changes, evaluation acceptance and operation.",
+      "Record unresolved source/policy questions before planning a live rollout."
+    ],
+    "terms": [
+      "sdlc",
+      "ai-development-lifecycle",
+      "aiops",
+      "llmops",
+      "evaluations",
+      "monitoring",
+      "failure-analysis"
+    ],
+    "related": [
+      "/analysis/choose-a-coding-assistant",
+      "/learn/evaluate",
+      "/topics/ai-coding-tools"
+    ],
+    "status": "draft-needs-source-review",
+    "sourceReferences": []
+  }
+]

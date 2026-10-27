@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "recoveredRecords": 541,
+  "backupTables": 49,
+  "exactDraftAndReleasedSnapshotRecovery": true,
+  "date": "2026-10-20",
+  "tests": 7,
+  "httpChecks": 59,
+  "retainedStarterDraftDocuments": 66,
+  "isolatedRecordsUnderTest": 141,
+  "simulatedEligibilityRecords": 75,
+  "externalTransport": "loopback-only; worker test forbids network and server listen",
+  "workerIndependent": true,
+  "websiteServedWithWorkerStopped": true,
+  "publicationEnabled": false,
+  "signupEnabled": false,
+  "ownerPreviewAuthenticated": true,
+  "reviewPersistenceAndHistory": true,
+  "reviewDoesNotVerifyClaimsOrRelease": true,
+  "malformedInputsAndSignoutTested": true,
+  "manualBrowser": "Not tested; HTTP/SSR checks do not establish visual, keyboard or browser interaction acceptance",
+  "scope": "Owner preview and editorial review follow-up",
+  "ownerState": {
+    "checkedAt": "2026-10-21T04:23:26.090Z",
+    "readOnly": true,
+    "ownerReviewStatesUnchangedByQA": true,
+    "drafts": 66,
+    "released": 0,
+    "synthetic": 0,
+    "withgaps": 66,
+    "reviewrecorded": 0,
+    "kinds": [
+      {
+        "kind": "analysis",
+        "n": 2
+      },
+      {
+        "kind": "glossary",
+        "n": 42
+      },
+      {
+        "kind": "guide",
+        "n": 7
+      },
+      {
+        "kind": "model",
+        "n": 2
+      },
+      {
+        "kind": "path",
+        "n": 5
+      },
+      {
+        "kind": "pricing",
+        "n": 4
+      },
+      {
+        "kind": "tool",
+        "n": 2
+      },
+      {
+        "kind": "update",
+        "n": 2
+      }
+    ],
+    "externalCalls": false
+  },
+  "build": "Passed; 27 static pages",
+  "typecheck": "Passed",
+  "fixes": [
+    "Show the saved review, permission, rationale, reviewer and timestamp when reopening a draft; refresh after saving",
+    "Trim and reject whitespace-only rationale; save review and full before/after audit atomically",
+    "Display claim-to-source references and explicit unverified status beside evidence gaps",
+    "Normalize preview page parameters; keep detail views on their draft; return 404 for missing drafts; remove misleading detail-page pagination"
+  ]
+}

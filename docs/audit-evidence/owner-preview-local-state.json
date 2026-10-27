@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-10-21T04:23:26.090Z",
+  "readOnly": true,
+  "ownerReviewStatesUnchangedByQA": true,
+  "drafts": 66,
+  "released": 0,
+  "synthetic": 0,
+  "withgaps": 66,
+  "reviewrecorded": 0,
+  "kinds": [
+    {
+      "kind": "analysis",
+      "n": 2
+    },
+    {
+      "kind": "glossary",
+      "n": 42
+    },
+    {
+      "kind": "guide",
+      "n": 7
+    },
+    {
+      "kind": "model",
+      "n": 2
+    },
+    {
+      "kind": "path",
+      "n": 5
+    },
+    {
+      "kind": "pricing",
+      "n": 4
+    },
+    {
+      "kind": "tool",
+      "n": 2
+    },
+    {
+      "kind": "update",
+      "n": 2
+    }
+  ],
+  "externalCalls": false
+}

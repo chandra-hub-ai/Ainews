@@ -1,0 +1,78 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "skipLibCheck": true,
+    "allowJs": true,
+    "incremental": true
+  },
+  "include": [
+    "next-env.d.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    ".next-data-build/types/**/*.ts",
+    ".next-data-build/dev/types/**/*.ts",
+    ".next-data-fixture/63375/types/**/*.ts",
+    ".next-data-fixture/63375/dev/types/**/*.ts",
+    ".next-contributor-fixture/3410/types/**/*.ts",
+    ".next-contributor-fixture/3410/dev/types/**/*.ts",
+    ".next-data-fixture/3430/types/**/*.ts",
+    ".next-data-fixture/3430/dev/types/**/*.ts",
+    ".next-data-fixture/3420/types/**/*.ts",
+    ".next-data-fixture/3420/dev/types/**/*.ts",
+    ".next-local/types/**/*.ts",
+    ".next-local/dev/types/**/*.ts",
+    ".next-data-fixture/49709/types/**/*.ts",
+    ".next-data-fixture/49709/dev/types/**/*.ts",
+    ".next-data-fixture/49854/types/**/*.ts",
+    ".next-data-fixture/49854/dev/types/**/*.ts",
+    "content-worker/**/*.ts",
+    ".next-data-fixture/49960/types/**/*.ts",
+    ".next-data-fixture/49960/dev/types/**/*.ts",
+    ".next-data-fixture/50004/types/**/*.ts",
+    ".next-data-fixture/50004/dev/types/**/*.ts",
+    ".next-data-fixture/50071/types/**/*.ts",
+    ".next-data-fixture/50071/dev/types/**/*.ts",
+    ".next-data-fixture/50174/types/**/*.ts",
+    ".next-data-fixture/50174/dev/types/**/*.ts",
+    ".next-data-fixture/50206/types/**/*.ts",
+    ".next-data-fixture/50206/dev/types/**/*.ts",
+    ".next-data-fixture/50278/types/**/*.ts",
+    ".next-data-fixture/50278/dev/types/**/*.ts",
+    ".next-data-fixture/50503/types/**/*.ts",
+    ".next-data-fixture/50503/dev/types/**/*.ts",
+    ".next-data-fixture/50561/types/**/*.ts",
+    ".next-data-fixture/50561/dev/types/**/*.ts",
+    ".next-data-fixture/50605/types/**/*.ts",
+    ".next-data-fixture/50605/dev/types/**/*.ts",
+    ".next-data-fixture/50671/types/**/*.ts",
+    ".next-data-fixture/50671/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next-http-test",
+    ".next-data-fixture",
+    ".next-contributor-fixture",
+    ".next-local"
+  ]
+}

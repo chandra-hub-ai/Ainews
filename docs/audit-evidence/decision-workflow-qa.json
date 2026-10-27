@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-20",
+  "passed": true,
+  "platformTests": 7,
+  "releaseControlTests": 3,
+  "httpChecks": 49,
+  "costExample": {
+    "seats": 3,
+    "ratesUSD": [20, 30],
+    "monthlyTotalsUSD": [60, 90],
+    "budgetUSD": 75.5,
+    "unknownCostsRemainUnknown": true
+  },
+  "verified": [
+    "eligible coding-tool comparison",
+    "shortlist cost cleanup without mutating original inputs",
+    "signed JSON reopening and tamper refusal",
+    "priced private brief save and reopen",
+    "reader ownership and entitlement rejection",
+    "simulated change marking needs review",
+    "unauthorized review rejection",
+    "triage and completed review timestamps",
+    "needs-review cleared only after completed review",
+    "original snapshot and revision preservation",
+    "encrypted recovery and legacy backup handling",
+    "signup and publication blocked before database writes",
+    "external checkout, analytics, redirects and fetch jobs blocked"
+  ],
+  "fixes": [
+    "remove cost scenarios when their candidate leaves the shortlist",
+    "clear prepared brief when editable assumptions change",
+    "prevent form edits during brief generation",
+    "accept fractional monthly budgets"
+  ],
+  "recoveredRecords": 86,
+  "backupTables": 45,
+  "webpackBuild": true,
+  "staticPages": 26,
+  "typescript": true,
+  "manualBrowserVisualKeyboard": "Not tested: no browser-control tool available",
+  "persistentOwnerAndPreviewData": "Not modified; isolated disposable test database",
+  "externalServices": "Disabled",
+  "signup": "Disabled",
+  "publication": "Disabled",
+  "deployment": "Not performed",
+  "formatting": true,
+  "existingPreview": {
+    "status": 200,
+    "syntheticLabel": true,
+    "decimalBudgetMarkup": true
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.next-local/
+.next-http-test/
+.local/
+.pnpm-store/
+pnpm-lock.yaml
+next-env.d.ts
+.next-home-qa/
+.next-contributor-fixture/
+
+.next-data-fixture/
+
+.next-data-build/

@@ -1,0 +1,13 @@
+{
+  "contributorProgramClosed": true,
+  "passed": true,
+  "httpChecks": 15,
+  "mode": "isolated local production server; no database or integrations",
+  "clearPurpose": true,
+  "fourStartingActions": true,
+  "publicLearningFallback": true,
+  "emptyLatestState": true,
+  "stylesheetServed": true,
+  "signupFormAbsent": true,
+  "browserVisualAndKeyboard": "Not tested"
+}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-19",
+  "base": "http://127.0.0.1:3000",
+  "method": "Read-only HTTP crawl of whitelisted public destinations; redirect following disabled; scripts and query-bearing links excluded",
+  "checkedPublicDestinations": 43,
+  "remainingQueued": 0,
+  "failures": [],
+  "externalLinksFollowed": 0,
+  "privateOrMutationRoutesFollowed": 0,
+  "browserInspection": false
+}

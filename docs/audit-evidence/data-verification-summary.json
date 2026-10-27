@@ -1,0 +1,41 @@
+{
+  "focused": {
+    "passed": true,
+    "tests": 9,
+    "httpChecks": 18,
+    "recoveredRecords": 67,
+    "noPublishedContent": true,
+    "noOutbox": true,
+    "externalTransport": "loopback-only guard",
+    "browserMobileKeyboard": "Not tested"
+  },
+  "compatibility": {
+    "tests": 44,
+    "failed": 0,
+    "skipped": 0,
+    "standardHttp": true,
+    "demoHttp": true,
+    "signupDisabledHttp": true,
+    "recoveredRecords": 114,
+    "tables": 34
+  },
+  "productionBuild": "passed",
+  "sourceTypeScript": "passed",
+  "persistentLocalMigration": {
+    "preservedTables": 33,
+    "newDemoRecords": 0
+  },
+  "manualBrowserDesktopMobileKeyboard": "Not tested",
+  "screenshots": "Unavailable: no browser inspection tool",
+  "localPreview": "http://127.0.0.1:3420/data-preview",
+  "ownerPreviewScope": "Unavailable outside exact disposable database",
+  "externalServices": false,
+  "sourceFetching": false,
+  "ai": false,
+  "realEmail": false,
+  "signup": false,
+  "indexing": false,
+  "deployment": false,
+  "publication": false,
+  "publicApiOrMcp": "Deferred"
+}

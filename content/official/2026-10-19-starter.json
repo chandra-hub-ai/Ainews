@@ -1,0 +1,215 @@
+{
+  "id": "official-starter-2026-10-19",
+  "checked": "2026-10-19",
+  "status": "draft",
+  "method": "Manually curated from official web pages. Application AI, automated ingestion, sending, signup and publication remain disabled.",
+  "sources": [
+    {
+      "id": "sonnet-announcement",
+      "url": "https://www.anthropic.com/news/claude-sonnet-4-6",
+      "title": "Claude Sonnet 4.6 announcement",
+      "published": "2026-02-17",
+      "checked": "2026-10-19",
+      "scope": "Official page inspected through browser retrieval; no full-page archival snapshot retained."
+    },
+    {
+      "id": "claude-pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "title": "Claude API pricing",
+      "checked": "2026-10-19",
+      "scope": "Official page inspected through browser retrieval; no full-page archival snapshot retained."
+    },
+    {
+      "id": "gpt-announcement",
+      "url": "https://openai.com/index/introducing-gpt-5-4/",
+      "title": "GPT-5.4 announcement",
+      "published": "2026-03-05",
+      "checked": "2026-10-19",
+      "scope": "Official page inspected through browser retrieval; no full-page archival snapshot retained."
+    },
+    {
+      "id": "gpt-model",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.4",
+      "title": "GPT-5.4 model reference",
+      "checked": "2026-10-19",
+      "scope": "Official page inspected through browser retrieval; no full-page archival snapshot retained."
+    },
+    {
+      "id": "cursor-docs",
+      "url": "https://cursor.com/docs",
+      "title": "Cursor documentation",
+      "checked": "2026-10-19",
+      "scope": "Official page inspected through browser retrieval; no full-page archival snapshot retained."
+    },
+    {
+      "id": "cursor-pricing",
+      "url": "https://cursor.com/pricing",
+      "title": "Cursor pricing",
+      "checked": "2026-10-19",
+      "scope": "Official page inspected through browser retrieval; no full-page archival snapshot retained."
+    },
+    {
+      "id": "aider-home",
+      "url": "https://aider.chat/",
+      "title": "Aider project website",
+      "checked": "2026-10-19",
+      "scope": "Official page inspected through browser retrieval; no full-page archival snapshot retained."
+    },
+    {
+      "id": "aider-usage",
+      "url": "https://aider.chat/docs/usage.html",
+      "title": "Aider usage documentation",
+      "checked": "2026-10-19",
+      "scope": "Official page inspected through browser retrieval; no full-page archival snapshot retained."
+    }
+  ],
+  "profile_sources": {
+    "claude-sonnet-4-6": ["sonnet-announcement", "claude-pricing"],
+    "gpt-5-4": ["gpt-model", "gpt-announcement"],
+    "cursor": ["cursor-docs", "cursor-pricing"],
+    "aider": ["aider-home", "aider-usage"]
+  },
+  "profiles": [
+    {
+      "slug": "claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "vendor": "Anthropic",
+      "symbol": "S",
+      "category": "AI Models",
+      "url": "https://www.anthropic.com/news/claude-sonnet-4-6",
+      "pricing": "API token charges are separate from Claude subscriptions. Draft observations are in the pricing review queue.",
+      "capabilities": "Anthropic describes this model for coding, computer interaction and extended reasoning tasks.",
+      "limitations": "Provider descriptions are not independent test results. Confirm current availability and applicable platform terms before adoption.",
+      "fit": "Evaluation candidate for teams comparing coding and tool-using models on their own tasks.",
+      "checked": "2026-10-19"
+    },
+    {
+      "slug": "gpt-5-4",
+      "name": "GPT-5.4",
+      "vendor": "OpenAI",
+      "symbol": "G",
+      "category": "AI Models",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.4",
+      "pricing": "API token billing with separate input and output rates; long prompts and regional processing can increase charges.",
+      "capabilities": "The model reference lists reasoning support, text generation and image input.",
+      "limitations": "No independent quality measurements are included. Tool charges and account limits require separate review.",
+      "fit": "Evaluation candidate for text, visual-input and coding workflows needing configurable reasoning.",
+      "checked": "2026-10-19"
+    },
+    {
+      "slug": "cursor",
+      "name": "Cursor",
+      "vendor": "Cursor",
+      "symbol": "C",
+      "category": "AI Coding Tools",
+      "url": "https://cursor.com/docs",
+      "pricing": "Subscription and model-usage billing need separate review against the linked official pricing page; no numerical tool price is approved here.",
+      "capabilities": "The documentation covers codebase exploration, feature planning, code changes and change review.",
+      "limitations": "Generated edits need review. Plan entitlements, model charges and repository access must be checked before rollout.",
+      "fit": "Teams evaluating an editor and agent workflow for repository changes.",
+      "checked": "2026-10-19"
+    },
+    {
+      "slug": "aider",
+      "name": "Aider",
+      "vendor": "Aider project",
+      "symbol": "A",
+      "category": "AI Coding Tools",
+      "url": "https://aider.chat/",
+      "pricing": "Model-provider usage costs depend on the chosen backend; this draft makes no zero-cost service claim.",
+      "capabilities": "Terminal coding workflow with repository mapping and Git integration; supports cloud and local model connections.",
+      "limitations": "Model credentials, provider charges and change review remain the operator’s responsibility. This profile does not recommend running installation commands.",
+      "fit": "Developers evaluating terminal-based, Git-oriented AI pair programming.",
+      "checked": "2026-10-19"
+    }
+  ],
+  "releases": [
+    {
+      "slug": "claude-sonnet-4-6-announcement",
+      "title": "Claude Sonnet 4.6: historical release review",
+      "vendor": "Anthropic",
+      "category": "AI Models",
+      "source": "sonnet-announcement",
+      "announced_at": "2026-02-17",
+      "source_excerpt": "Feb 17, 2026",
+      "summary": "Anthropic announced Sonnet 4.6 in February 2026, describing changes to coding, computer interaction and reasoning. This is retrospective coverage, not a new announcement today.",
+      "key_changes": "The announcement described an expanded-context beta and model updates. Those were launch-time statements; current availability needs separate confirmation.",
+      "implications": "Editorial analysis: evaluate representative tasks and permission boundaries before migrating a workflow. No local model evaluation was run.",
+      "alternatives": "Compare with GPT-5.4 on equivalent tasks and billing assumptions; no ranking is asserted.",
+      "claims": [
+        {
+          "text": "The official announcement is dated February 17, 2026.",
+          "quote": "Feb 17, 2026"
+        }
+      ]
+    },
+    {
+      "slug": "gpt-5-4-announcement",
+      "title": "GPT-5.4: historical release review",
+      "vendor": "OpenAI",
+      "category": "AI Models",
+      "source": "gpt-announcement",
+      "announced_at": "2026-03-05",
+      "source_excerpt": "March 5, 2026",
+      "summary": "OpenAI announced GPT-5.4 in March 2026 for professional tasks, with coverage of coding, visual interaction and tools. This draft records an earlier release rather than presenting it as current breaking news.",
+      "key_changes": "The release described model and tool-workflow updates. Vendor performance comparisons are not reproduced as independently established results.",
+      "implications": "Editorial analysis: use a bounded pilot with accepted outputs and a usage budget before changing an existing application. No API or benchmark was executed.",
+      "alternatives": "Consider Sonnet 4.6 as a comparison candidate, using the same workload and review criteria.",
+      "claims": [
+        {
+          "text": "The official announcement is dated March 5, 2026.",
+          "quote": "March 5, 2026"
+        }
+      ]
+    }
+  ],
+  "prices": [
+    {
+      "product_slug": "claude-sonnet-4-6",
+      "plan": "API base input",
+      "amount": 3,
+      "currency": "USD",
+      "unit": "1M input tokens",
+      "source": "claude-pricing",
+      "observed_at": "2026-10-19",
+      "note": "DRAFT — source checked, editorial approval pending. First-party base token rate. Cache, batch, tools, residency and partner billing may differ; not a Claude subscription fee."
+    },
+    {
+      "product_slug": "claude-sonnet-4-6",
+      "plan": "API base output",
+      "amount": 15,
+      "currency": "USD",
+      "unit": "1M output tokens",
+      "source": "claude-pricing",
+      "observed_at": "2026-10-19",
+      "note": "DRAFT — source checked, editorial approval pending. First-party base token rate. Additional features and platform adjustments are excluded."
+    },
+    {
+      "product_slug": "gpt-5-4",
+      "plan": "API standard input <=272K",
+      "amount": 2.5,
+      "currency": "USD",
+      "unit": "1M input tokens",
+      "source": "gpt-model",
+      "observed_at": "2026-10-19",
+      "note": "DRAFT — source checked, editorial approval pending. Base text-input rate for prompts up to 272K input tokens. Longer prompts use higher full-session rates; regional processing adds 10%. Excludes cache, batch and tool charges."
+    },
+    {
+      "product_slug": "gpt-5-4",
+      "plan": "API standard output <=272K",
+      "amount": 15,
+      "currency": "USD",
+      "unit": "1M output tokens",
+      "source": "gpt-model",
+      "observed_at": "2026-10-19",
+      "note": "DRAFT — source checked, editorial approval pending. Base text-output rate for prompts up to 272K input tokens. Longer prompts increase the full-session output rate. Separate from ChatGPT subscription pricing."
+    }
+  ],
+  "review_gaps": [
+    "All items need owner/editor approval before public availability.",
+    "Release excerpts preserve only a short date quotation; source_hash covers that excerpt, not a full fetched page.",
+    "Cursor numerical pricing is deferred until currency, billing interval and model-charge context are approved.",
+    "One observed price date is not historical price-change evidence.",
+    "No latest-model, superiority, benchmark or hands-on performance claim is made."
+  ]
+}

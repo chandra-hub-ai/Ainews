@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "fundamentals",
+    "title": "Understand AI fundamentals",
+    "description": "Start with a model’s behavior and limits, then learn how to judge a claim.",
+    "guides": ["understand-a-model", "evaluate-tool-evidence"]
+  },
+  {
+    "slug": "choose-tools",
+    "title": "Choose and evaluate AI tools",
+    "description": "Define a workflow, assess evidence and plan operational acceptance.",
+    "guides": ["evaluate-tool-evidence", "operate-and-budget"]
+  },
+  {
+    "slug": "build-application",
+    "title": "Build an AI-assisted application",
+    "description": "Separate instructions, context, integration and release responsibility.",
+    "guides": [
+      "understand-a-model",
+      "design-context",
+      "connect-a-tool",
+      "fit-ai-into-sdlc"
+    ]
+  },
+  {
+    "slug": "build-agent",
+    "title": "Build and evaluate an agent",
+    "description": "Start with a bounded integration, then design stop conditions and evaluations.",
+    "guides": ["connect-a-tool", "bound-an-agent", "evaluate-tool-evidence"]
+  },
+  {
+    "slug": "operate-ai",
+    "title": "Operate AI reliably and control costs",
+    "description": "Connect observability, evaluation, budgets and your development lifecycle.",
+    "guides": ["operate-and-budget", "fit-ai-into-sdlc"]
+  }
+]
